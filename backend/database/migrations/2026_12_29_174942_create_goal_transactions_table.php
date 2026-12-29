@@ -17,6 +17,7 @@ return new class extends Migration
             $table->bigInteger('nominal');
             $table->string('note');
             $table->enum('type', ['in', 'out'])->default('in');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

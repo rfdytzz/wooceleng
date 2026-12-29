@@ -17,10 +17,11 @@ return new class extends Migration
             $table->string('thumbnail')->nullable();
             $table->string('title');
             $table->string('description')->nullable();
-            $table->bigInteger('amount');
+            $table->bigInteger('amount')->default(0);
             $table->bigInteger('target');
             $table->char('currency', 3)->default('IDR');
             $table->enum('frequency', ['daily', 'weekly', 'monthly'])->default('daily');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
