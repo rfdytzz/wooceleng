@@ -36,7 +36,7 @@ class GoalController extends Controller
             'frequency' => 'required|in:daily,weekly,monthly',
         ]);
 
-        $validated['user_id'] = $request->user();
+        $validated['user_id'] = auth()->id();
 
         if ($request->hasFile('thumbnail')) {
             $validated['thumbnail'] = $request->file('thumbnail')->store('thumbnails', 'public');
