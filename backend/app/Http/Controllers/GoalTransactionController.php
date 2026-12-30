@@ -14,7 +14,7 @@ class GoalTransactionController extends Controller
         $validated = $request->validate([
             'goal_id' => 'required|integer|exists:goals,id',
             'nominal' => 'required|integer|min:1',
-            'note' => 'nullable|string',
+            'note' => 'required|string',
             'type' => 'required|in:in,out'
         ]);
 
@@ -35,7 +35,7 @@ class GoalTransactionController extends Controller
                 $data = GoalTransaction::create([
                     'goal_id' => $validated['goal_id'],
                     'nominal' => $validated['nominal'],
-                    'note' => $validated['note'] ?? null,
+                    'note' => $validated['note'],
                     'type' => $validated['type']
                 ]);
             } else if ($validated['type'] === 'out') {
@@ -45,9 +45,9 @@ class GoalTransactionController extends Controller
                     ]);
                 }
 
-                $data = $goal->decrement('amount', $validated['nominal']);
+                $goal->decrement('amount', $validated['nominal']);
 
-                GoalTransaction::create([
+                $data = GoalTransaction::create([
                     'goal_id' => $validated['goal_id'],
                     'nominal' => $validated['nominal'],
                     'note' => $validated['note'] ?? null,
@@ -70,7 +70,7 @@ class GoalTransactionController extends Controller
             'note' => 'nullable|string'
         ]);
 
-        $data = GoalTransaction::whereKey($id)->where('user_id', auth()->id())->firstOrFail();
+        $data = GoalTransaction::whereKey($id)->whereHas('goal', function ($query) { $query->where('user_id', auth()->id()); })->firstOrFail();
         $data->update($validated);
 
         return response()->json([

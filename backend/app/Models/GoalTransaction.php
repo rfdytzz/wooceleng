@@ -12,7 +12,7 @@ class GoalTransaction extends Model
 
     use SoftDeletes;
 
-    public function transactions (): BelongsTo {
-        return $this->belongsTo(GoalTransaction::class);
+    public function goal (): BelongsTo {
+        return $this->belongsTo(Goal::class);
     }
 }
