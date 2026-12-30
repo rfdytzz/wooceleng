@@ -39,6 +39,12 @@ class GoalTransactionController extends Controller
                     'type' => $validated['type']
                 ]);
             } else if ($validated['type'] === 'out') {
+                if ($validated['nominal'] > $goal->amount) {
+                    throw ValidationException::withMessages([
+                        'message' => 'Withdrawal amount exceeds the current goal balance'
+                    ]);
+                }
+
                 $data = $goal->decrement('amount', $validated['nominal']);
 
                 GoalTransaction::create([
