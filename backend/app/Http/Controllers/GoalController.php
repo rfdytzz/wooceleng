@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Goal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class GoalController extends Controller
 {
@@ -62,6 +63,12 @@ class GoalController extends Controller
         ]);
 
         $data = Goal::whereKey($id)->where('user_id', $request->user())->firstOrFail();
+
+        if ($validated['target'] < $data->amount) {
+            throw ValidationException::withMessages([
+                'message' => 'The target must be greater than the amount collected'
+            ]);
+        }
 
         if ($request->hasFile('thumbnail')) {
             if ($data->thumbnail && Storage::disk('public')->exists($data->thumbnail)) {
