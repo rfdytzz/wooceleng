@@ -82,7 +82,7 @@ class GoalTransactionController extends Controller
 
     public function destroy ($id) {
         $data = GoalTransaction::findOrFail($id);
-        $goal = Goal::whereKey($data->goal_id)->where('user_id', auth()->user())->first();
+        $goal = Goal::whereKey($data->goal_id)->where('user_id', auth()->id())->first();
 
         if (!$goal) {
             return response()->json([
