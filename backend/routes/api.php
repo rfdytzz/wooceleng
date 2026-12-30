@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GoalController;
+use App\Http\Controllers\GoalTransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,4 +23,8 @@ Route::middleware(['auth:sanctum', 'role:user'])->group(function () {
     Route::post('/goals', [GoalController::class, 'store']);
     Route::put('/goals/{id}', [GoalController::class, 'update']);
     Route::delete('/goals/{id}', [GoalController::class, 'destroy']);
+
+    Route::post('/transactions', [GoalTransactionController::class, 'store']);
+    Route::put('/transactions/{id}', [GoalTransactionController::class, 'update']);
+    Route::delete('/transactions/{id}', [GoalTransactionController::class, 'destroy']);
 });
