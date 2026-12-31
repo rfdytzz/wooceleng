@@ -7,8 +7,10 @@ import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import Navbar from '@/components/navigation/Navbar.vue';
 import ModalGoal from '@/components/transaaction/ModalGoal.vue';
-import { it } from 'vue-router/dist/createDataLoader-9945ac22.js';
+import { useRoute, useRouter } from 'vue-router';
 
+const route = useRoute()
+const router = useRouter()
 
 const goalStore = useGoalStore()
 const { goals, isLoading, message, errorMessage } = storeToRefs(goalStore)
@@ -16,6 +18,14 @@ const { goals, isLoading, message, errorMessage } = storeToRefs(goalStore)
 const goalRef = ref(false)
 const openModalGoal = () => {
     goalRef.value?.openModal()
+}
+
+const sort = ref('latest')
+
+const handleSort = async () => {
+    router.push(`/?sort=${sort.value}`)
+
+    await goalStore.fetchGoals(sort.value)
 }
 
 onMounted(() => {
@@ -29,12 +39,16 @@ onMounted(() => {
     <div class="flex items-center justify-between p-5">
         <div class="flex items-center gap-2">
             <SortAscIcon class="size-5"/>
-            <select name="" id="" class="p-2 bg-gray-100 border border-gray-200 rounded-sm focus:outline-0">
-                <option value="">Terbaru</option>
-                <option value="">Terlama</option>
-                <option value="">Terbesar</option>
-                <option value="">Terkecil</option>
+            <select v-model="sort" name="" id="" class="p-2 bg-gray-100 border border-gray-200 rounded-sm focus:outline-0">
+                <option value="latest">Terbaru</option>
+                <option value="longest">Terlama</option>
+                <option value="largest">Terbesar</option>
+                <option value="smallest">Terkecil</option>
             </select>
+            <button @click="handleSort"
+                class="flex items-center gap-2 px-3 py-2 border border-gray-200 bg-white hover:bg-gray-100 rounded-md text-sm">
+                    Terapkan
+            </button>
         </div>
         <div class="flex items-center gap-2">
             <button @click="openModalGoal" class="py-2 px-3 bg-blue-700 rounded-md text-white hover:bg-blue-800 transition duration-100">

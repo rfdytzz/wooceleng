@@ -10,11 +10,11 @@ export const useGoalStore = defineStore('goal', () => {
     const message = ref('')
     const errorMessage = ref('')
 
-    const fetchGoals = async () => {
+    const fetchGoals = async (query) => {
         isLoading.value = true
 
         try { 
-            const res = await api.get('/goals')
+            const res = await api.get(`/goals?sort=${query}`)
 
             goals.value = res.data.data
             return true
