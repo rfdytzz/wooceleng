@@ -5,7 +5,7 @@ import router from "@/router";
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref(null)
-    const loading = ref(false)
+    const isLoading = ref(false)
     const message = ref('')
     const errorMessage = ref('')
 
@@ -22,11 +22,11 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const login = async (data) => {
-        try {
-            loading.value = true
-            message.value = ''
-            errorMessage.value = ''
+        isLoading.value = true
+        message.value = ''
+        errorMessage.value = ''
 
+        try {
             const res = await api.post('/login', data)
 
             message.value = res.data.message
@@ -41,38 +41,48 @@ export const useAuthStore = defineStore('auth', () => {
         } catch (error) {
             errorMessage.value = error.response?.data?.message
         } finally {
-            loading.value = false
+            isLoading.value = false
         }
     }
 
     const logout = async () => {
-        const res = await api.post('/logout')
+        isLoading.value = true
+        message.value = ''
+        errorMessage.value = ''
 
-        localStorage.removeItem('token')
-        user.value = null
-        router.push('/login')
+        try {
+            const res = await api.post('/logout')
+
+            message.value = res.data.message
+            localStorage.removeItem('token')
+            router.push('/login')
+        } catch (error) {
+            errorMessage.value = error?.response?.data?.message
+        } finally {
+            isLoading.value = false
+        }
     }
 
     const register = async (data) => {
-        try {
-            loading.value = true
-            message.value = ''
-            errorMessage.value = ''
+        isLoading.value = true
+        message.value = ''
+        errorMessage.value = ''
 
+        try {
             const res = await api.post('/register', data)
 
             message.value = res.data.message
             router.push('/login')
         } catch (error) {
-            errorMessage.value = error.response?.data?.message
+            errorMessage.value = error?.response?.data?.message
         } finally {
-            loading.value = false
+            isLoading.value = false
         }
     }
 
     return { 
         user,
-        loading,
+        isLoading,
         message,
         errorMessage,
         fetchUser,
