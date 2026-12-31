@@ -105,7 +105,7 @@ class GoalController extends Controller
     }
 
     public function destroy ($id) {
-        $data = Goal::whereKey($id)->where('user_id', auth()->user())->firstOrFail();
+        $data = Goal::whereKey($id)->where('user_id', auth()->id())->firstOrFail();
         $data->delete();
 
         return response()->json([

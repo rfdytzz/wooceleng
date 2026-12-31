@@ -1,4 +1,5 @@
 import api from "@/lib/api";
+import router from "@/router";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
@@ -86,9 +87,13 @@ export const useGoalStore = defineStore('goal', () => {
         errorMessage.value = ''
 
         try {
+            const confirm = window.confirm('Yakin mau hapus goal ini?')
+            if (!confirm) return
+
             const res = await api.delete(`/goals/${id}`)
 
             message.value = res.data.message
+            router.push('/')
             await fetchGoals()
             return true
         } catch (error) {
@@ -107,6 +112,8 @@ export const useGoalStore = defineStore('goal', () => {
         errorMessage,
         fetchGoals,
         fetchGoal,
-        createGoal
+        createGoal,
+        updateGoal,
+        deleteGoal
     }
 })

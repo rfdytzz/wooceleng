@@ -14,7 +14,7 @@ const route = useRoute()
 const goalId = route.params.id
 
 const goalStore = useGoalStore()
-const { goal } = storeToRefs(goalStore)
+const { goal, isLoading } = storeToRefs(goalStore)
 
 const isPageLoading = computed(() => {
     return goalStore.isLoading
@@ -61,9 +61,10 @@ onMounted(() => {
                         <Pencil class="size-4" />
                         Edit
                     </button>
-                    <button
+                    <button @click="goalStore.deleteGoal(goalId)"
                         class="flex items-center gap-2 px-3 py-2 border border-red-600 text-white hover:bg-red-700 transition duration-100 bg-red-600 rounded-md text-sm">
-                        <Trash2 class="size-4" />
+                        <Trash2 v-if="!isLoading" class="size-4" />
+                        <Loader2 v-else class="size-4 animate-spin" />
                         Hapus
                     </button>
                 </div>
