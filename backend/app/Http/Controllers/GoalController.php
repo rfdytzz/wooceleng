@@ -79,7 +79,7 @@ class GoalController extends Controller
             'frequency' => 'required|in:daily,weekly,monthly',
         ]);
 
-        $data = Goal::whereKey($id)->where('user_id', $request->user())->firstOrFail();
+        $data = Goal::whereKey($id)->where('user_id', auth()->id())->firstOrFail();
 
         if ($validated['target'] < $data->amount) {
             throw ValidationException::withMessages([

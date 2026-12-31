@@ -62,16 +62,16 @@ export const useGoalStore = defineStore('goal', () => {
         }
     }
 
-    const updateGoal = async (data) => {
+    const updateGoal = async (id, data) => {
         isLoading.value = true
         message.value = ''
         errorMessage.value = ''
 
         try {
-            const res = await api.put('/goals', data)
+            const res = await api.post(`/goals/${id}`, data)
 
             message.value = res.data.message
-            await fetchGoal()
+            await fetchGoal(id)
             return true
         } catch (error) {
             errorMessage.value = error.response?.data?.message

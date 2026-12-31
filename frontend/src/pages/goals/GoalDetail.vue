@@ -9,6 +9,7 @@ import { formatDate } from '@/utils/format';
 import Navbar from '@/components/navigation/Navbar.vue';
 import { useTransactionStore } from '@/stores/transaction';
 import ModalTransaction from '@/components/transaaction/ModalTransaction.vue';
+import ModalGoalEdit from '@/components/goal/ModalGoalEdit.vue';
 
 const route = useRoute()
 const goalId = route.params.id
@@ -23,6 +24,11 @@ const isPageLoading = computed(() => {
 const transactionRef = ref(null)
 const handleOpenTransaction = () => {
     transactionRef.value?.openModal()
+}
+
+const goalRef = ref(false)
+const handleOpenGoalEdit = () => {
+    goalRef.value?.openModal()
 }
 
 const remaining = computed(() => {
@@ -56,7 +62,7 @@ onMounted(() => {
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button
+                    <button @click="handleOpenGoalEdit"
                         class="flex items-center gap-2 px-3 py-2 border border-gray-200 bg-white hover:bg-gray-100 rounded-md text-sm">
                         <Pencil class="size-4" />
                         Edit
@@ -186,4 +192,5 @@ onMounted(() => {
     </div>
 
     <ModalTransaction :id="goalId" ref="transactionRef"/>
+    <ModalGoalEdit :id="goalId" ref="goalRef"/>
 </template>

@@ -6,7 +6,7 @@ import { ChevronDown, ListSortAscending, Loader2, LogOut, SortAscIcon, X, Target
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import Navbar from '@/components/navigation/Navbar.vue';
-import ModalGoal from '@/components/transaaction/ModalGoal.vue';
+import ModalGoal from '@/components/goal/ModalGoal.vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute()

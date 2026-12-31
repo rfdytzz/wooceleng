@@ -57,7 +57,7 @@ const handleSubmit = async () => {
 
     const isSuccess = await goalStore.createGoal(formData)
     if (isSuccess) {
-        isOpen.value = false
+        closeModal()
     }
 }
 
