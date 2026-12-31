@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 
 const props = defineProps({
-    id: Number,
+    id: [Number, String],
     required: true
 })
 
@@ -19,7 +19,7 @@ const openModal = () => {
 }
 
 const closeModal = () => {
-    isOpenTransaction.value = false
+    isOpen.value = false
 }
 
 defineExpose({

@@ -51,7 +51,7 @@ export const useGoalStore = defineStore('goal', () => {
             const res = await api.post('/goals', data)
 
             message.value = res.data.message
-            await getGoals()
+            await fetchGoals()
             return true
         } catch (error) {
             errorMessage.value = error.response?.data?.message
@@ -70,7 +70,7 @@ export const useGoalStore = defineStore('goal', () => {
             const res = await api.put('/goals', data)
 
             message.value = res.data.message
-            await getGoals()
+            await fetchGoal()
             return true
         } catch (error) {
             errorMessage.value = error.response?.data?.message
@@ -89,7 +89,7 @@ export const useGoalStore = defineStore('goal', () => {
             const res = await api.delete(`/goals/${id}`)
 
             message.value = res.data.message
-            await getGoals()
+            await fetchGoals()
             return true
         } catch (error) {
             errorMessage.value = error.response?.data?.message

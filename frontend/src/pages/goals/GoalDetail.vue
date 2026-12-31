@@ -104,7 +104,7 @@ onMounted(() => {
                                 <h3 class="font-bold text-lg">Riwayat Tabungan</h3>
                                 <p class="text-xs text-gray-500">Daftar setoran yang telah dilakukan.</p>
                             </div>
-                            <button @click="handleOpenTransaction"
+                            <button v-if="goal.amount !== goal.target" @click="handleOpenTransaction"
                                 class="flex items-center gap-2 px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm rounded-md">
                                 <Plus class="size-4" />
                                 Tambah Transaksi
