@@ -7,6 +7,7 @@ import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import Navbar from '@/components/navigation/Navbar.vue';
 import ModalGoal from '@/components/transaaction/ModalGoal.vue';
+import { it } from 'vue-router/dist/createDataLoader-9945ac22.js';
 
 
 const goalStore = useGoalStore()
@@ -51,7 +52,7 @@ onMounted(() => {
                     class="group-hover:scale-107 w-full transition duration-200" alt="">
             </div>
             <div class="flex flex-col p-3">
-                <strong class="text-[18px]">{{ item.title }}</strong>
+                <strong class="text-[18px] flex items-center gap-2">{{ item.title }} <span v-if="item.amount === item.target" class="flex items-center justify-center py-0.5 px-1 rounded-md bg-green-200 text-green-700 text-[9px]">selesai</span></strong>
                 <div class="flex flex-col mt-2 bg-gray-100 p-2 rounded-md">
                     <div class="flex items-center justify-between text-sm">
                         <span>Terkumpul</span>

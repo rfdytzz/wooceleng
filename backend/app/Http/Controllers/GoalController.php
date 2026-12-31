@@ -9,8 +9,23 @@ use Illuminate\Validation\ValidationException;
 
 class GoalController extends Controller
 {
-    public function index () {
-        $data = Goal::with('transactions')->where('user_id', auth()->id())->latest()->get();
+    public function index (Request $request) {
+        $sort = $request->query('sort');
+
+        $query = Goal::query();
+        $query->with('transactions')->where('user_id', auth()->id());
+
+        if ($sort === 'longest') {
+            $query->oldest();
+        } else if ($sort === 'largest') {
+            $query->orderBy('target', 'desc');
+        } else if ($sort === 'smallest') {
+            $query->orderBy('target', 'asc');
+        } else {
+            $query->latest();
+        }
+
+        $data = $query->get();
 
         return response()->json([
             'status' => 'success',
